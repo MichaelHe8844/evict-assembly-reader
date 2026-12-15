@@ -1,16 +1,18 @@
-# 压缩证据下的取证装配与编译式读取
+# 面向金融数值问答的操作数感知 KV 缓存压缩
+
+*Operand-Aware KV Cache Compression for Financial Numerical Question Answering*
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24459338.svg)](https://doi.org/10.5281/zenodo.24459338)
 
 
-本仓库是论文《压缩证据下的取证装配与编译式读取》的代码与逐题结果。核心主张：在 KV 缓存被压到 3%–20% 时，数值问答的瓶颈不在"打分够不够准"，而在**保留单位**——数值能否和它的行头、列名、单位一起留下；以及**读取方式**——算术交给确定性执行器，而不是让模型口算。
+本仓库是论文《面向金融数值问答的操作数感知 KV 缓存压缩》的代码与逐题结果。核心主张：在 KV 缓存被压到 3%–20% 时，数值问答的瓶颈不在"打分够不够准"，而在**保留单位**——数值能否和它的行头、列名、单位一起留下；以及**读取方式**——算术交给确定性执行器，而不是让模型口算。论文把这两条组织成取证—读取框架 EAR（锚点组整装、压缩前定位钉对、程序化读取），并给出分解 $\mathrm{EM}=R_B\cdot E+(1-R_B)\cdot E_{\emptyset}$。
 
 ## 目录
 
 | 目录 | 内容 |
 |---|---|
 | `pilot/` | 实验脚本。主入口 `arm_c.py`（装配 + 读取的一次完整评测），`oracle_ceiling.py`（文本通道上界） |
-| `results/` | 逐题结果 JSON（511 个，74 MB）。`MANIFEST.md` 列出每个文件的顶层字段 |
+| `results/` | 逐题结果 JSON（536 个）。`MANIFEST.md` 列出每个文件的顶层字段 |
 | `_tpl/` | 论文排版脚本（Markdown → docx），与实验无关，可忽略 |
 | `图1_三层方法.drawio` | 图 1 的 draw.io 源文件 |
 | `*.sh` | 批量驱动脚本，展示实际使用的参数组合 |
@@ -91,4 +93,4 @@ python pilot/arm_c.py --model /path/to/Llama-3.2-3B-Instruct --data data/test.js
 
 ## 联系
 
-通信作者：贺明涵，20251513112@sspu.edu.cn。复现遇到问题请开 issue。
+第一作者：贺明涵，20251513112@sspu.edu.cn；通信作者：付剑锋，fujianfeng@lixin.edu.cn。复现遇到问题请开 issue。
