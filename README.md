@@ -55,22 +55,23 @@ python pilot/arm_c.py --model /path/to/Qwen2.5-3B-Instruct ...
 **① 保留粒度对照（表 4）**：同一注意力信号下，token 级 top-B 与组级整装对比。
 
 ```bash
-python pilot/arm_c.py --data data/test.json --task finqa_pot --single_step \
-  --limit 216 --load_4bit --value_first --out results/表4_AUA.json
+python pilot/arm_c.py --data data/fin_test.json --task finqa_pot --single_step \
+  --limit 216 --load_4bit --budget_mode fixed --value_first --out results/表4_AUA.json
 ```
 
-**② 读者 × 装配（表 3）**：`--adapter` 指定编译式读者的 LoRA 权重；不传则走同底座未微调的语言模型读者。
+**② 读者 × 装配（表 3）**：`--adapter` 指定程序读者的 LoRA 权重；不传则走同底座未微调的语言模型读者。钉对用 `--force_json` 指定定位器的输出（`results/ens_force_test.json`），再加 `--min_bind`。
 
 ```bash
-python pilot/arm_c.py --data data/test.json --task finqa_pot --single_step \
-  --limit 216 --load_4bit --adapter /path/to/lora --value_first --out results/表3_prog_A1.json
+python pilot/arm_c.py --data data/fin_test.json --task finqa_pot --single_step \
+  --limit 216 --load_4bit --budget_mode fixed --adapter /path/to/lora \
+  --force_json results/ens_force_test.json --min_bind --value_first --out results/表3_prog_A1.json
 ```
 
-**③ 跨底座（表 5）**：换 `--model` 为 `Llama-3.2-3B-Instruct`，其余不变；评测集为 182 题（剔除 20% 档无对可钉的 34 题）。
+**③ 跨底座（表 5）**：换 `--model` 为 `Llama-3.2-3B-Instruct`，其余不变；评测集为 182 题（剔除一个 gold 操作数不在表中、无对可钉的 34 题）。
 
 ```bash
-python pilot/arm_c.py --model /path/to/Llama-3.2-3B-Instruct --data data/test.json \
-  --task finqa_pot --single_step --limit 182 --load_4bit --value_first \
+python pilot/arm_c.py --model /path/to/Llama-3.2-3B-Instruct --data data/fin_test.json \
+  --task finqa_pot --single_step --limit 182 --load_4bit --budget_mode fixed --value_first \
   --out results/表5_llama.json
 ```
 
